@@ -1,0 +1,48 @@
+name: 'A11y-Audit CLI (WCAG 2.1 AA)'
+description: 'Auditoria automática de acessibilidade WCAG 2.1 AA para arquivos HTML em CI/CD com relatórios didáticos em pt-BR.'
+author: 'Ana Peixoto'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  target:
+    description: 'Arquivo HTML ou diretório a ser auditado.'
+    required: true
+    default: '.'
+  fail-on:
+    description: 'Severidade mínima para falhar o workflow (critical, serious, moderate, none).'
+    required: false
+    default: 'serious'
+  format:
+    description: 'Formato do relatório (console, json, html).'
+    required: false
+    default: 'console'
+  output:
+    description: 'Caminho opcional para salvar o relatório gerado.'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install dependencies and build A11y-Audit CLI
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci
+        npm run build
+
+    - name: Run WCAG 2.1 AA Audit
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.target }}" "--fail-on" "${{ inputs.fail-on }}" "--format" "${{ inputs.format }}")
+        if [ -n "${{ inputs.output }}" ]; then
+          ARGS+=("--output" "${{ inputs.output }}")
+        fi
+        node "${{ github.action_path }}/dist/cli.js" "${ARGS[@]}"

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>   </title>
+  <style>
+    .aviso-baixo-contraste {
+      color: #a8a8a8;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="topo">
+    <img src="banner-institucional.png" />
+    <img src="icone-curso.png" alt="" />
+    <h1>Portal de Cursos Fictício</h1>
+    <h1>Segunda Chamada de Inscrições</h1>
+  </div>
+
+  <div class="conteudo">
+    <h3>Formulário de Pré-Matrícula</h3>
+    <p class="aviso-baixo-contraste">
+      Atenção: este texto propositalmente possui contraste abaixo de 4.5:1 para demonstração didática.
+    </p>
+    <p style="color: #cccccc; background-color: #f8f8f8;">
+      Prazo fictício de inscrição: 30/11/2026.
+    </p>
+
+    <form action="/inscricao" method="post">
+      <input type="text" name="nome_aluno" placeholder="Digite seu nome" />
+      <select name="curso">
+        <option value="ads">Análise e Desenvolvimento de Sistemas</option>
+        <option value="redes">Redes de Computadores</option>
+      </select>
+      <textarea name="observacoes" placeholder="Observações"></textarea>
+      <button type="submit"></button>
+      <a href="/ajuda"></a>
+    </form>
+  </div>
+</body>
+</html>
